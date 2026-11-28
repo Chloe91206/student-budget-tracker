@@ -195,7 +195,7 @@ class CategoryWindow(tk.Toplevel):
         self.refresh_categories()
         self.name_var.set("")
 
-# test the category window
+# test
 root = tk.Tk()
 app = CategoryWindow(root)
 root.mainloop()
