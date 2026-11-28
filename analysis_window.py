@@ -9,8 +9,8 @@ class AnalysisWindow(tk.Toplevel):
         super().__init__(parent)
 
         self.title("Student Budget Tracker - Analysis")
-        self.geometry("800x600")
-        self.minsize(650, 450)
+        self.geometry("800x700")
+        self.minsize(650, 650)
 
         self.records = self.load_records()
         self.create_widgets()
@@ -176,6 +176,7 @@ class AnalysisWindow(tk.Toplevel):
 
         selected_month = self.month_var.get()
 
+        # Defult categories
         categories = {
             "Food": 0,
             "Shopping": 0,
@@ -189,8 +190,13 @@ class AnalysisWindow(tk.Toplevel):
             if record["date"][:7] == selected_month:
                 if record["type"] == "expense":
                     category = record["category"]
-                    if category in categories:
-                        categories[category] += record["amount"]
+
+                    # Add a new category if needed
+                    if category not in categories:
+                        categories[category] = 0
+                    
+                    categories[category] += record["amount"]
+
         return categories
 
     def calculate_natures(self):
