@@ -1,6 +1,20 @@
 import tkinter as tk
 from tkinter import ttk
 from analysis_window import AnalysisWindow
+import json
+
+# Sample data for testing purposes
+def initialize_records():
+    """Create records.json if it doesn't exist."""
+    try:
+        with open("data/records.json", "r") as file:
+            pass
+
+    except FileNotFoundError:
+        with open("data/sample.json", "r") as file:
+            records = json.load(file)
+        with open("data/records.json", "w") as file:
+            json.dump(records, file, indent=4)
 
 class MainApp(tk.Tk):
     """Main window for the Student Budget Tracker."""
@@ -9,6 +23,7 @@ class MainApp(tk.Tk):
         super().__init__()
         self.title("Student Budget Tracker")
         self.geometry("500x500")
+        initialize_records()
         self.create_widgets()
 
     def create_widgets(self):
