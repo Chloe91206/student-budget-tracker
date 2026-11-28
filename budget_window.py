@@ -17,7 +17,7 @@ class BudgetWindow(tk.Toplevel) :
         
         #store the text entered in two input fields
         self.month_var = tk.StringVar()
-        self.budgt_var = tk.StringVar()
+        self.budget_var = tk.StringVar()
 
         self.create_widges()
 
