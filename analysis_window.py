@@ -55,6 +55,13 @@ class AnalysisWindow(tk.Toplevel):
             font=("Arial", 12))
         self.summary_label.pack(pady=20)
 
+        # Category spending analysis
+        self.category_label = ttk.Label(
+            self,
+            text="",
+            font=("Arial", 12))
+        self.category_label.pack(pady=20)
+
         # Update when the selected month changes
         update_button = ttk.Button(
             month_frame,
@@ -76,6 +83,17 @@ class AnalysisWindow(tk.Toplevel):
             f"Balance: ${balance:.2f}"
         )
         self.summary_label.config(text=summary_text)
+
+        # Update category analysis
+        categories = self.calculate_categories()
+
+        category_text = "Spending by Category\n\n"
+
+        for category in categories:
+            amouynt = categories[category]
+            category_text += f"{category}: ${amouynt:.2f}\n"
+
+        self.category_label.config(text=category_text)
 
     def load_records(self):
         """Load transaction records from JSON."""
@@ -107,6 +125,29 @@ class AnalysisWindow(tk.Toplevel):
         balance = total_income - total_expenses
 
         return total_income, total_expenses, balance
+
+    def calculate_categories(self):
+        """Calculate expenses for each category."""
+
+        selected_month = self.month_var.get()
+
+        categories = {
+            "Food": 0,
+            "Shopping": 0,
+            "Transportation": 0,
+            "Entertainment": 0,
+            "Education": 0,
+            "Other": 0
+        }
+
+        for record in self.records:
+            if record["date"][:7] == selected_month:
+                if record["type"] == "expense":
+                    category = record["category"]
+                    if category in categories:
+                        categories[category] += record["amount"]
+        return categories
+                
     
 # Run this file independently for testing
 if __name__ == "__main__":
