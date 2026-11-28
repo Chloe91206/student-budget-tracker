@@ -43,7 +43,6 @@ class AnalysisWindow(tk.Toplevel):
         self.month_combo = ttk.Combobox(
             month_frame,
             textvariable=self.month_var,
-            values=["2026-09", "2026-10", "2026-11"],
             state="readonly",
             width=15)
         self.month_combo.pack(side="left")
@@ -89,6 +88,27 @@ class AnalysisWindow(tk.Toplevel):
     def update_summary(self):
         """Update the monthly financial summary."""
 
+        # Reload records to get the latest changes
+        self.records = self.load_records()
+
+        # Get available months from the records
+        months = []
+
+        for record in self.records:
+            month = record["date"][:7]
+            if month not in months:
+                months.append(month)
+
+        months.sort()
+        self.month_combo.config(values=months)
+
+        # Select an available month if needed
+        if self.month_var.get() not in months:
+            if len(months) > 0:
+                self.month_var.set(months[-1])
+            else:
+                self.month_var.set("")
+
         income, expenses, balance = self.calculate_summary()
 
         summary_text = (
@@ -104,8 +124,8 @@ class AnalysisWindow(tk.Toplevel):
         category_text = "Spending by Category\n\n"
 
         for category in categories:
-            amouynt = categories[category]
-            category_text += f"{category}: ${amouynt:.2f}\n"
+            amount = categories[category]
+            category_text += f"{category}: ${amount:.2f}\n"
 
         self.category_label.config(text=category_text)
 
@@ -124,7 +144,7 @@ class AnalysisWindow(tk.Toplevel):
         """Load transaction records from JSON."""
 
         try:
-            with open("data/sample.json", "r") as file:
+            with open("data/records.json", "r") as file:
                 records = json.load(file)
                 return records
 
@@ -174,7 +194,7 @@ class AnalysisWindow(tk.Toplevel):
         return categories
 
     def calculate_natures(self):
-        """Calculate expenses by speading nature."""
+        """Calculate expenses by spending nature."""
 
         selected_month = self.month_var.get()
 
@@ -197,6 +217,7 @@ class AnalysisWindow(tk.Toplevel):
     def show_chart(self):
         """Display a chart of spending by category."""
 
+        self.records = self.load_records()
         categories = self.calculate_categories()
 
         # Create a new window
