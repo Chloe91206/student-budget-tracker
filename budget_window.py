@@ -19,7 +19,7 @@ class BudgetWindow(tk.Toplevel) :
         self.month_var = tk.StringVar()
         self.budget_var = tk.StringVar()
 
-        self.create_widges()
+        self.create_widgets()
 
     #create the widgets
     def create_widgets(self):
