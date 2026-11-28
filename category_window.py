@@ -196,6 +196,7 @@ class CategoryWindow(tk.Toplevel):
         self.name_var.set("")
 
 # test
-root = tk.Tk()
-app = CategoryWindow(root)
-root.mainloop()
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = CategoryWindow(root)
+    root.mainloop()

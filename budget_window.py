@@ -218,6 +218,7 @@ class BudgetWindow(tk.Toplevel) :
             messagebox.showwarning("Over budget","Your spending is over the monthly budget.")
 
 # test
-root = tk.Tk()
-app = BudgetWindow(root)
-root.mainloop() 
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = BudgetWindow(root)
+    root.mainloop()
