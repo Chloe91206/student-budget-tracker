@@ -79,6 +79,13 @@ class AnalysisWindow(tk.Toplevel):
         # Display initial summary
         self.update_summary()
 
+        # Open spending chart
+        chart_button = ttk.Button(
+            self,
+            text="View Spending Chart",
+            command=self.show_chart)
+        chart_button.pack(pady=10)
+
     def update_summary(self):
         """Update the monthly financial summary."""
 
@@ -186,6 +193,57 @@ class AnalysisWindow(tk.Toplevel):
                         natures[nature] += record["amount"]
 
         return natures
+
+    def show_chart(self):
+        """Display a chart of spending by category."""
+
+        categories = self.calculate_categories()
+
+        # Create a new window
+        chart_window = tk.Toplevel(self)
+        chart_window.title("Spending Chart")
+        chart_window.geometry("550x400")
+
+        # Chart title
+        title_label = ttk.Label(
+            chart_window,
+            text="Spending by Category",
+            font=("Arial", 16, "bold"))
+
+        title_label.pack(pady=20)
+
+        # Find the largest spending amount
+        max_amount = max(categories.values())
+
+        # Create a bar for each category
+        for category in categories:
+            amount = categories[category]
+            row_frame = ttk.Frame(chart_window)
+            row_frame.pack(fill="x", padx=20, pady=5)
+
+            category_label = ttk.Label(
+                row_frame,
+                text=category,
+                width=16)
+            category_label.pack(side="left")
+
+            # Calculate bar length
+            percentage = 0
+
+            if max_amount > 0:
+                percentage = amount / max_amount * 100
+
+            bar = ttk.Progressbar(
+                row_frame,
+                maximum=100,
+                value=percentage)
+            bar.pack(side="left", fill="x", expand=True)
+
+            amount_label = ttk.Label(
+                row_frame,
+                text=f"${amount:.2f}",
+                width=10)
+            amount_label.pack(side="left", padx=10)
     
 # Run this file independently for testing
 if __name__ == "__main__":
