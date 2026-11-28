@@ -1,0 +1,79 @@
+import tkinter as tk
+from tkinter import ttk
+from analysis_window import AnalysisWindow
+
+class MainApp(tk.Tk):
+    """Main window for the Student Budget Tracker."""
+
+    def __init__(self):
+        super().__init__()
+        self.title("Student Budget Tracker")
+        self.geometry("500x500")
+        self.create_widgets()
+
+    def create_widgets(self):
+        """Create the main menu."""
+
+        # Application title
+        title_label = ttk.Label(
+            self, 
+            text="Student Budget Tracker", 
+            font=("Arial", 22, "bold"))
+        title_label.pack(pady=20)
+
+        # Description
+        description_label = ttk.Label(
+            self, 
+            text="Manage your money and spending habits")
+        description_label.pack(pady=10)
+
+        # Main menu buttons
+        button_frame = ttk.Frame(self)
+        button_frame.pack(pady=30)
+
+        # Records button (a)
+        records_button = ttk.Button(
+            button_frame,
+            text="Records",
+            state="disabled",
+            width=25)
+        records_button.pack(pady=10)
+
+        # Budget button (b)
+        budget_button = ttk.Button(
+            button_frame,
+            text="Monthly Budget",
+            state="disabled",
+            width=25)
+        budget_button.pack(pady=10)
+
+        # Category button (b)
+        category_button = ttk.Button(
+            button_frame,
+            text="Categories",
+            state="disabled",
+            width=25)
+        category_button.pack(pady=10)
+
+        # Analysis button
+        analysis_button = ttk.Button(
+            button_frame,
+            text="Analysis",
+            command=self.open_analysis,
+            width=25)
+        analysis_button.pack(pady=10)
+
+        # Exit button
+        exit_button = ttk.Button(
+            self,
+            text="Exit",
+            command=self.destroy)
+        exit_button.pack(pady=20)
+
+    def open_analysis(self):
+        """Open the analysis window."""
+        analysis_window = AnalysisWindow(self)
+
+if __name__ == "__main__":
+    app = MainApp()
+    app.mainloop()
