@@ -62,6 +62,13 @@ class AnalysisWindow(tk.Toplevel):
             font=("Arial", 12))
         self.category_label.pack(pady=20)
 
+        # Spending nature analysis
+        self.nature_label = ttk.Label(
+            self,
+            text="",
+            font=("Arial", 12))
+        self.nature_label.pack(pady=20)
+
         # Update when the selected month changes
         update_button = ttk.Button(
             month_frame,
@@ -94,6 +101,17 @@ class AnalysisWindow(tk.Toplevel):
             category_text += f"{category}: ${amouynt:.2f}\n"
 
         self.category_label.config(text=category_text)
+
+        # Update spending nature analysis
+        natures = self.calculate_natures()
+
+        nature_text = "Spending by Nature\n\n"
+
+        for nature in natures:
+            amount = natures[nature]
+            nature_text += f"{nature}: ${amount:.2f}\n"
+
+        self.nature_label.config(text=nature_text)
 
     def load_records(self):
         """Load transaction records from JSON."""
@@ -147,7 +165,27 @@ class AnalysisWindow(tk.Toplevel):
                     if category in categories:
                         categories[category] += record["amount"]
         return categories
-                
+
+    def calculate_natures(self):
+        """Calculate expenses by speading nature."""
+
+        selected_month = self.month_var.get()
+
+        natures = {
+            "Necessary": 0,
+            "Unplanned": 0,
+            "Impulse": 0
+        }
+
+        for record in self.records:
+            if record["date"][:7] == selected_month:
+                if record["type"] == "expense":
+                    nature = record["nature"]
+
+                    if nature in natures:
+                        natures[nature] += record["amount"]
+
+        return natures
     
 # Run this file independently for testing
 if __name__ == "__main__":
