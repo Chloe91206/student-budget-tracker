@@ -223,7 +223,7 @@ class AnalysisWindow(tk.Toplevel):
     def show_chart(self):
         """Display a chart of spending by category."""
 
-        self.records = self.load_records()
+        self.update_summary()
         categories = self.calculate_categories()
 
         # Create a new window
