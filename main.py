@@ -1,6 +1,9 @@
 import tkinter as tk
 from tkinter import ttk
 from analysis_window import AnalysisWindow
+from records_window import RecordsWindow
+from budget_window import BudgetWindow
+from category_window import CategoryWindow
 import json
 
 # Sample data for testing purposes
@@ -50,7 +53,7 @@ class MainApp(tk.Tk):
         records_button = ttk.Button(
             button_frame,
             text="Records",
-            state="disabled",
+            command=self.open_records,
             width=25)
         records_button.pack(pady=10)
 
@@ -58,7 +61,7 @@ class MainApp(tk.Tk):
         budget_button = ttk.Button(
             button_frame,
             text="Monthly Budget",
-            state="disabled",
+            command=self.open_budget,
             width=25)
         budget_button.pack(pady=10)
 
@@ -66,7 +69,7 @@ class MainApp(tk.Tk):
         category_button = ttk.Button(
             button_frame,
             text="Categories",
-            state="disabled",
+            command=self.open_categories,
             width=25)
         category_button.pack(pady=10)
 
@@ -88,6 +91,18 @@ class MainApp(tk.Tk):
     def open_analysis(self):
         """Open the analysis window."""
         analysis_window = AnalysisWindow(self)
+
+    def open_records(self):
+        """Open the records window."""
+        RecordsWindow(self)
+
+    def open_budget(self):
+        """Open the budget window."""
+        BudgetWindow(self)
+
+    def open_categories(self):
+        """Open the category window."""
+        CategoryWindow(self)
 
 if __name__ == "__main__":
     app = MainApp()
