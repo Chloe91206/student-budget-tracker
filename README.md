@@ -44,27 +44,7 @@ Dates use the YYYY-MM-DD format. Transaction amounts must be greater than zero. 
 - Click View Spending Chart to see a horizontal chart of category expenses.
 - Balance is calculated as income minus expenses. Remaining budget is calculated as the monthly budget minus expenses.
 
-## Requirements
-- Python 3
-- Tkinter with ttk support
-The uploaded Python files use Python's standard library.
 
-## How to Run
-1. Download and extract the project, or clone the repository.
-2. Open a terminal in the project folder.
-3. If data/sample.json is missing, generate the sample data:
-
-   ```bash
-   python3 generate_sample.py
-   ```
-
-4. Start the application:
-
-   ```bash
-   python3 main.py
-   ```
-
-Run commands from the project folder so the application can find the data files. When data/records.json is missing, main.py creates it using data/sample.json. An existing records file is kept.
 
 ## Data Files
 | File | Purpose |
