@@ -7,6 +7,7 @@ import re
 import tkinter as tk
 from tkinter import messagebox
 from tkinter import ttk
+from datetime import datetime
 
 
 class RecordsWindow(tk.Toplevel):
@@ -100,6 +101,7 @@ class RecordsWindow(tk.Toplevel):
             self.tree.delete(item)
 
         records = self.load_records()
+        records.sort(key=lambda record: record["date"], reverse=True)
         month = self.month_var.get()
 
         # Build the month list
