@@ -7,7 +7,6 @@ import re
 import tkinter as tk
 from tkinter import messagebox
 from tkinter import ttk
-from datetime import datetime
 
 
 class RecordsWindow(tk.Toplevel):
@@ -277,6 +276,14 @@ class RecordForm(tk.Toplevel):
         if not re.match(r"^[0-9]{4,4}-[0-9]{2,2}-[0-9]{2,2}$", date):
             messagebox.showerror("Invalid date",
                                  "Please enter the date as YYYY-MM-DD.")
+            return
+
+        # Check the month and day are real.
+        month = int(date[5:7])
+        day = int(date[8:10])
+        if month < 1 or month > 12 or day < 1 or day > 31:
+            messagebox.showerror("Invalid date",
+                                 "Please enter a real month and day.")
             return
 
         # Check the amount is a positive number
