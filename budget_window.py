@@ -203,14 +203,14 @@ class BudgetWindow(tk.Toplevel) :
 
         # show a message if this month has no saved budget
         if month not in budgets:
-            self.remaining_label.config(text="Remaining budget: not set",fg="white")
+            self.remaining_label.config(text="Remaining budget: not set",fg="black")
             return
         
         # subtract expenses from monthly budget
         remaining = budgets[month] - total_expenses
 
         # show remaining budget in black
-        self.remaining_label.config(text="Remaining budget: CAD " + str(remaining),fg="white")
+        self.remaining_label.config(text="Remaining budget: CAD " + str(remaining),fg="black")
 
         # turn the amount red and show a warning if over budget
         if remaining < 0:

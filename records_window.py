@@ -100,6 +100,7 @@ class RecordsWindow(tk.Toplevel):
             self.tree.delete(item)
 
         records = self.load_records()
+        records.sort(key=lambda record: record["date"], reverse=True)
         month = self.month_var.get()
 
         # Build the month list
@@ -224,8 +225,9 @@ class RecordForm(tk.Toplevel):
         category_label = tk.Label(self, text="Category")
         category_label.grid(row=3, column=0, padx=10, pady=5, sticky="w")
 
-        categories = ["Food", "Shopping", "Transportation",
-                      "Entertainment", "Education", "Other"]
+        with open("data/categories.json", "r") as file:
+            categories = json.load(file)
+            
         category_box = ttk.Combobox(self, textvariable=self.category_var,
                                     values=categories, state="readonly")
         category_box.grid(row=3, column=1, padx=10, pady=5, sticky="w")
@@ -274,6 +276,14 @@ class RecordForm(tk.Toplevel):
         if not re.match(r"^[0-9]{4,4}-[0-9]{2,2}-[0-9]{2,2}$", date):
             messagebox.showerror("Invalid date",
                                  "Please enter the date as YYYY-MM-DD.")
+            return
+
+        # Check the month and day are real.
+        month = int(date[5:7])
+        day = int(date[8:10])
+        if month < 1 or month > 12 or day < 1 or day > 31:
+            messagebox.showerror("Invalid date",
+                                 "Please enter a real month and day.")
             return
 
         # Check the amount is a positive number

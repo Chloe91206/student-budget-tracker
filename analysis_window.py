@@ -52,21 +52,21 @@ class AnalysisWindow(tk.Toplevel):
             self,
             text="",
             font=("Arial", 12))
-        self.summary_label.pack(pady=20)
+        self.summary_label.pack(pady=10)
 
         # Category spending analysis
         self.category_label = ttk.Label(
             self,
             text="",
             font=("Arial", 12))
-        self.category_label.pack(pady=20)
+        self.category_label.pack(pady=10)
 
         # Spending nature analysis
         self.nature_label = ttk.Label(
             self,
             text="",
             font=("Arial", 12))
-        self.nature_label.pack(pady=20)
+        self.nature_label.pack(pady=10)
 
         # Update when the selected month changes
         update_button = ttk.Button(
@@ -74,16 +74,16 @@ class AnalysisWindow(tk.Toplevel):
             text="Update",
             command=self.update_summary)
         update_button.pack(side="left", padx=10)
+        
+        # Open spending chart
+        chart_button = ttk.Button(
+            month_frame,
+            text="View Spending Chart",
+            command=self.show_chart)
+        chart_button.pack(side="left", pady=10)
 
         # Display initial summary
         self.update_summary()
-
-        # Open spending chart
-        chart_button = ttk.Button(
-            self,
-            text="View Spending Chart",
-            command=self.show_chart)
-        chart_button.pack(pady=10)
 
     def update_summary(self):
         """Update the monthly financial summary."""
@@ -223,7 +223,7 @@ class AnalysisWindow(tk.Toplevel):
     def show_chart(self):
         """Display a chart of spending by category."""
 
-        self.records = self.load_records()
+        self.update_summary()
         categories = self.calculate_categories()
 
         # Create a new window
